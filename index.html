@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Портал подведомственного учреждения</title>
+    <meta
+      name="description"
+      content="Личный кабинет учреждения: заявки, отчётность, нормативная база, контроль исполнения и интеграции."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#app">Перейти к содержимому</a>
+
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Навигация">
+        <div class="brand">
+          <div class="brand__logo" aria-hidden="true">УО</div>
+          <div class="brand__text">
+            <div class="brand__title">Портал учреждения</div>
+            <div class="brand__subtitle" id="orgSubtitle">Загрузка…</div>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <a class="nav__item" href="#/dashboard" data-route="dashboard">
+            <span class="nav__icon" aria-hidden="true">▦</span>
+            <span>Главная</span>
+          </a>
+          <a class="nav__item" href="#/requests" data-route="requests">
+            <span class="nav__icon" aria-hidden="true">⟲</span>
+            <span>Заявки / запросы</span>
+          </a>
+          <a class="nav__item" href="#/reports" data-route="reports">
+            <span class="nav__icon" aria-hidden="true">≋</span>
+            <span>Отчётность</span>
+          </a>
+          <a class="nav__item" href="#/normative" data-route="normative">
+            <span class="nav__icon" aria-hidden="true">№</span>
+            <span>Нормативная база</span>
+          </a>
+          <a class="nav__item" href="#/control" data-route="control">
+            <span class="nav__icon" aria-hidden="true">⏱</span>
+            <span>Контроль исполнения</span>
+          </a>
+          <a class="nav__item" href="#/archive" data-route="archive">
+            <span class="nav__icon" aria-hidden="true">⟱</span>
+            <span>Архив</span>
+          </a>
+          <div class="nav__sep" role="separator" aria-label="Разделитель"></div>
+          <a class="nav__item" href="#/org" data-route="org">
+            <span class="nav__icon" aria-hidden="true">⌂</span>
+            <span>ЛК учреждения</span>
+          </a>
+          <a class="nav__item" href="#/admin" data-route="admin">
+            <span class="nav__icon" aria-hidden="true">⚑</span>
+            <span>Админ (УО)</span>
+          </a>
+        </nav>
+
+        <div class="sidebar__footer">
+          <div class="role-switch" aria-label="Выбор роли">
+            <label class="label" for="roleSelect">Роль</label>
+            <select id="roleSelect" class="select">
+              <option value="director">Директор</option>
+              <option value="facilities">Завхоз</option>
+              <option value="accountant">Бухгалтер</option>
+              <option value="reports">Ответственный за отчёты</option>
+              <option value="sysadmin">Системный администратор</option>
+              <option value="uo">Сотрудник УО</option>
+            </select>
+          </div>
+          <button class="button button--ghost" id="resetDemoBtn" type="button">
+            Сбросить демо-данные
+          </button>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <button class="icon-button" id="sidebarToggle" type="button" aria-label="Открыть меню">
+            ☰
+          </button>
+
+          <div class="topbar__title">
+            <div class="topbar__h1" id="pageTitle">Загрузка…</div>
+            <div class="topbar__sub" id="pageSubtitle"></div>
+          </div>
+
+          <div class="topbar__actions">
+            <button class="pill" id="createRequestBtn" type="button" title="Быстрая подача">
+              + Быстрая подача
+            </button>
+            <button class="icon-button" id="openNotificationsBtn" type="button" aria-label="Уведомления">
+              🔔
+              <span class="badge" id="notifBadge" aria-label="Количество уведомлений"></span>
+            </button>
+          </div>
+        </header>
+
+        <div id="app" class="content" tabindex="-1"></div>
+      </main>
+    </div>
+
+    <!-- Dialogs -->
+    <dialog class="dialog" id="quickCreateDialog" aria-label="Быстрая подача">
+      <form method="dialog" class="dialog__form">
+        <div class="dialog__head">
+          <div class="dialog__title">Быстрая подача</div>
+          <button class="icon-button" value="cancel" aria-label="Закрыть" type="submit">✕</button>
+        </div>
+        <div class="dialog__body">
+          <div class="grid grid--2">
+            <button class="card card--click" data-quick-type="FOT" type="button">
+              <div class="card__title">Заявка ФОТ</div>
+              <div class="card__sub">Фонд оплаты труда</div>
+            </button>
+            <button class="card card--click" data-quick-type="UCH-RASX" type="button">
+              <div class="card__title">Учебные расходы</div>
+              <div class="card__sub">Материалы, оборудование</div>
+            </button>
+            <button class="card card--click" data-quick-type="PIT-LGOTA" type="button">
+              <div class="card__title">Питание (льготы)</div>
+              <div class="card__sub">Категории и списки</div>
+            </button>
+            <button class="card card--click" data-quick-type="REMONT" type="button">
+              <div class="card__title">Ремонт</div>
+              <div class="card__sub">Смета + фото дефектов</div>
+            </button>
+          </div>
+        </div>
+        <div class="dialog__foot">
+          <button class="button button--ghost" value="cancel" type="submit">Закрыть</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="dialog" id="notificationsDialog" aria-label="Уведомления">
+      <form method="dialog" class="dialog__form">
+        <div class="dialog__head">
+          <div class="dialog__title">Уведомления</div>
+          <button class="icon-button" value="cancel" aria-label="Закрыть" type="submit">✕</button>
+        </div>
+        <div class="dialog__body">
+          <div id="notificationsList"></div>
+        </div>
+        <div class="dialog__foot">
+          <button class="button" id="markAllReadBtn" type="button">Пометить всё прочитанным</button>
+          <button class="button button--ghost" value="cancel" type="submit">Закрыть</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
